@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roots & Roses</title>
+<style>
+  :root{--bg:#FBF6F0;--sand:#EFE2D0;--tile:#E6D5C0;--brown:#4A2F26;--maroon:#7A5550;--sage:#6E7D5F;--sage-light:#DDE5D6}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{margin:0;background:var(--bg);color:var(--brown);font-family:Georgia,"Times New Roman",serif;min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  a{color:inherit;text-decoration:none}
+  header{background:var(--sand);padding:14px 20px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-bottom:1px solid var(--tile);display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{font-size:1.4rem;letter-spacing:.04em;color:var(--maroon);font-weight:bold}
+  .cart-btn{background:var(--maroon);color:var(--bg);padding:9px 14px;border-radius:999px;font-size:.95rem;white-space:nowrap}
+  main{max-width:960px;margin:0 auto;padding:24px 20px 60px}
+  .hero{background:var(--sand);text-align:center;padding:48px 20px;border-radius:16px;margin-bottom:36px}
+  .hero h1{font-size:2.4rem;color:var(--maroon);margin:0 0 10px;letter-spacing:.03em}
+  .hero .tagline{font-size:1.15rem;font-style:italic;color:var(--brown);margin:0 0 14px}
+  .hero p{max-width:560px;margin:0 auto;line-height:1.6}
+  .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;text-align:center}
+  .door{display:block}
+  .arch{aspect-ratio:3/4;background:var(--tile);border-radius:999px 999px 14px 14px;overflow:hidden;border:2px solid var(--maroon);transition:transform .2s;position:relative}
+  .door:hover .arch{transform:translateY(-4px)}
+  .door h2{font-size:1.4rem;margin:14px 0 4px;color:var(--maroon)}
+  .door .caption{font-style:italic;color:var(--sage);font-size:1.05rem}
+  img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  .arch img,.tile img{position:absolute;top:0;left:0;width:100%;height:100%}
+  .tile img{top:-11%;height:139%}
+  .placeholder{color:var(--brown);opacity:.5;font-size:.9rem;padding:12px;text-align:center}
+  .crumb{font-size:.95rem;margin-bottom:14px}
+  .crumb a{color:var(--maroon);text-decoration:underline}
+  h2.page{color:var(--maroon);font-size:1.8rem;margin:6px 0 4px}
+  .page-caption{color:var(--sage);font-style:italic;margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{display:block;text-align:center}
+  .card .tile{aspect-ratio:3/4;background:var(--tile);border-radius:12px;overflow:hidden;border:1px solid var(--sage-light);position:relative}
+  .card h3{margin:10px 0 0;font-size:1.1rem;color:var(--brown)}
+  .card:hover h3{color:var(--maroon)}
+  .item{display:flex;flex-direction:column;gap:8px}
+  .tile{aspect-ratio:3/4;background:var(--tile);border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative}
+  .price{font-size:1.05rem;color:var(--maroon);font-weight:bold}
+  .add{background:var(--sage);color:var(--bg);border:0;border-radius:8px;padding:10px;font:inherit;cursor:pointer}
+  .cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--tile)}
+  .cart-row img{width:64px;height:84px;border-radius:8px;flex:none;position:static}
+  .cart-row .info{flex:1}
+  .remove{background:none;border:0;color:var(--maroon);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+  .total{font-size:1.3rem;text-align:right;margin:18px 0;color:var(--maroon);font-weight:bold}
+  .btn{display:inline-block;background:var(--maroon);color:var(--bg);border:0;border-radius:10px;padding:14px 22px;font:inherit;font-size:1rem;cursor:pointer;text-align:center}
+  .note{background:var(--sage-light);padding:14px 16px;border-radius:10px;margin-top:22px;font-size:.95rem;line-height:1.5}
+  .contact{background:var(--sand);border-radius:14px;padding:22px;margin-top:40px;line-height:1.8}
+  .contact h3{color:var(--maroon);margin:0 0 6px}
+  .contact a{color:var(--maroon);text-decoration:underline}
+  footer{background:var(--sage);color:var(--bg);text-align:center;padding:22px;font-size:.95rem;line-height:1.6}
+  footer a{color:var(--bg);text-decoration:underline}
+  #lightbox{position:fixed;inset:0;background:rgba(74,47,38,.9);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:100%;max-height:90vh;border-radius:10px;width:auto;height:auto;position:static}
+  #lightbox button{position:absolute;top:14px;right:14px;background:var(--bg);color:var(--maroon);border:0;border-radius:999px;width:42px;height:42px;font-size:1.3rem;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="brand">Roots &amp; Roses</a>
+  <a href="#cart" class="cart-btn" id="cart-link">Cart (0)</a>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  Roots &amp; Roses · Tradition in every thread<br>
+  Email: <a href="mailto:n230407@gmail.in">n230407@gmail.in</a> · Phone: <a href="tel:+918193427694">+91 81934 27694</a>
+</footer>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <button aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+/* Photos, prices and home covers. Edit prices here (in rupees). */
+const DATA = {"covers": {"dresses": "images/dresses-cover.jpg", "saris": "images/saris-cover.jpg"}, "sections": {"kurta-sets": [{"src": "images/kurta-sets-01.jpg", "price": 3200}, {"src": "images/kurta-sets-02.jpg", "price": 4800}, {"src": "images/kurta-sets-03.jpg", "price": 3900}, {"src": "images/kurta-sets-04.jpg", "price": 4500}, {"src": "images/kurta-sets-05.jpg", "price": 2900}, {"src": "images/kurta-sets-06.jpg", "price": 5200}, {"src": "images/kurta-sets-07.jpg", "price": 3600}, {"src": "images/kurta-sets-08.jpg", "price": 4100}], "lehengas": [{"src": "images/lehengas-01.jpg", "price": 9500}, {"src": "images/lehengas-02.jpg", "price": 7800}, {"src": "images/lehengas-03.jpg", "price": 11500}, {"src": "images/lehengas-04.jpg", "price": 8600}, {"src": "images/lehengas-05.jpg", "price": 6900}, {"src": "images/lehengas-06.jpg", "price": 7400}, {"src": "images/lehengas-07.jpg", "price": 10200}], "half-sarees": [{"src": "images/half-sarees-01.jpg", "price": 4200}, {"src": "images/half-sarees-02.jpg", "price": 3500}, {"src": "images/half-sarees-03.jpg", "price": 5100}, {"src": "images/half-sarees-04.jpg", "price": 3800}, {"src": "images/half-sarees-05.jpg", "price": 4600}], "kanchivaram": [{"src": "images/kanchivaram-01.jpg", "price": 6500}, {"src": "images/kanchivaram-02.jpg", "price": 7200}, {"src": "images/kanchivaram-03.jpg", "price": 8400}, {"src": "images/kanchivaram-04.jpg", "price": 5800}, {"src": "images/kanchivaram-05.jpg", "price": 6100}, {"src": "images/kanchivaram-06.jpg", "price": 9000}, {"src": "images/kanchivaram-07.jpg", "price": 7600}, {"src": "images/kanchivaram-08.jpg", "price": 6800}, {"src": "images/kanchivaram-09.jpg", "price": 8100}], "cotton": [{"src": "images/cotton-01.jpg", "price": 1500}, {"src": "images/cotton-02.jpg", "price": 1800}, {"src": "images/cotton-03.jpg", "price": 1200}, {"src": "images/cotton-04.jpg", "price": 2200}, {"src": "images/cotton-05.jpg", "price": 1600}, {"src": "images/cotton-06.jpg", "price": 2400}, {"src": "images/cotton-07.jpg", "price": 1900}, {"src": "images/cotton-08.jpg", "price": 1400}]}};
+
+const CATALOG = {
+  dresses: { title: "Dresses", caption: "The Grace Wardrobe", cover: DATA.covers.dresses,
+    children: [ {id:"kurta-sets", title:"Kurta Sets"}, {id:"lehengas", title:"Lehengas"}, {id:"half-sarees", title:"Half Sarees"} ] },
+  saris: { title: "Saris", caption: "Drapes & Dreams", cover: DATA.covers.saris,
+    children: [ {id:"kanchivaram", title:"Kanchivaram"}, {id:"cotton", title:"Cotton"} ] }
+};
+
+const EMAIL = "n230407@gmail.in";
+let CART = [];
+const app = document.getElementById("app");
+const rupees = n => "₹" + Number(n).toLocaleString("en-IN");
+const photoOrPlaceholder = (src, label) => src ? `<img src="${src}" alt="${label}">` : `<span class="placeholder">${label} photo</span>`;
+
+function updateCartLink() {
+  const total = CART.reduce((s, i) => s + i.price, 0);
+  document.getElementById("cart-link").textContent = `Cart (${CART.length}) · ${rupees(total)}`;
+}
+
+function renderHome() {
+  const door = (key, c) => `<a class="door" href="#${key}">
+      <div class="arch">${photoOrPlaceholder(c.cover, c.title)}</div>
+      <h2>${c.title}</h2><div class="caption">${c.caption}</div></a>`;
+  app.innerHTML = `
+    <section class="hero">
+      <h1>Roots &amp; Roses</h1>
+      <p class="tagline">Tradition in every thread</p>
+      <p>A collection of beauty, a celebration of grace, and the cultural richness of Indian womanhood.</p>
+    </section>
+    <section class="doors">${door("dresses", CATALOG.dresses)}${door("saris", CATALOG.saris)}</section>`;
+}
+
+function renderCategory(key) {
+  const c = CATALOG[key];
+  const cards = c.children.map(s => {
+    const first = (DATA.sections[s.id] || [])[0];
+    return `<a class="card" href="#${key}/${s.id}">
+      <div class="tile">${photoOrPlaceholder(first && first.src, s.title)}</div>
+      <h3>${s.title}</h3></a>`;
+  }).join("");
+  app.innerHTML = `
+    <div class="crumb"><a href="#">Home</a></div>
+    <h2 class="page">${c.title}</h2>
+    <p class="page-caption">${c.caption}</p>
+    <div class="grid">${cards}</div>`;
+}
+
+function renderGallery(key, sub) {
+  const c = CATALOG[key];
+  const s = c.children.find(x => x.id === sub);
+  const photos = DATA.sections[s.id] || [];
+  const tiles = photos.length ? photos.map((p, i) => `
+      <div class="item">
+        <div class="tile" onclick="openLightbox('${p.src}')"><img src="${p.src}" alt="${s.title} ${i + 1}"></div>
+        <div class="price">${rupees(p.price)}</div>
+        <button class="add" onclick="addToCart('${p.src}', ${p.price}, '${s.title}', this)">Add to cart</button>
+      </div>`).join("")
+    : `<div class="note">No photos added yet for ${s.title}.</div>`;
+  app.innerHTML = `
+    <div class="crumb"><a href="#">Home</a> / <a href="#${key}">${c.title}</a></div>
+    <h2 class="page">${s.title}</h2>
+    <div class="grid">${tiles}</div>`;
+}
+
+function addToCart(src, price, section, btn) {
+  CART.push({ src, price, section });
+  updateCartLink();
+  btn.textContent = "Added ✓";
+  setTimeout(() => { btn.textContent = "Add to cart"; }, 1200);
+}
+
+function removeFromCart(i) { CART.splice(i, 1); updateCartLink(); renderCart(); }
+
+function contactBlock() {
+  return `<section class="contact"><h3>Contact us</h3>
+    Email: <a href="mailto:${EMAIL}">${EMAIL}</a><br>
+    Phone: <a href="tel:+918193427694">+91 81934 27694</a></section>`;
+}
+
+function renderCart() {
+  if (!CART.length) {
+    app.innerHTML = `<div class="crumb"><a href="#">Home</a> / Cart</div>
+      <h2 class="page">Your cart</h2>
+      <div class="note">Your cart is empty. Browse the collection and tap "Add to cart".</div>${contactBlock()}`;
+    return;
+  }
+  const rows = CART.map((it, i) => `<div class="cart-row">
+      <img src="${it.src}" alt="${it.section}">
+      <div class="info"><div>${it.section}</div><div class="price">${rupees(it.price)}</div>
+      <button class="remove" onclick="removeFromCart(${i})">Remove</button></div></div>`).join("");
+  const total = CART.reduce((s, i) => s + i.price, 0);
+  const lines = CART.map((it, i) => `${i + 1}. ${it.section} - ${rupees(it.price)}`).join("\n");
+  const body = `Hello, I would like to order:\n${lines}\n\nTotal: ${rupees(total)}`;
+  const mail = `mailto:${EMAIL}?subject=${encodeURIComponent("Order from Roots & Roses")}&body=${encodeURIComponent(body)}`;
+  app.innerHTML = `<div class="crumb"><a href="#">Home</a> / Cart</div>
+    <h2 class="page">Your cart</h2>${rows}
+    <div class="total">Total: ${rupees(total)}</div>
+    <a class="btn" href="${mail}">Place order by email</a>${contactBlock()}`;
+}
+
+function route() {
+  const [key, sub] = decodeURIComponent(location.hash.replace("#", "")).split("/");
+  if (key === "cart") return renderCart();
+  const c = CATALOG[key];
+  if (!c) return renderHome();
+  if (!sub || !c.children.find(x => x.id === sub)) return renderCategory(key);
+  renderGallery(key, sub);
+}
+
+function openLightbox(src) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+window.addEventListener("hashchange", route);
+updateCartLink();
+route();
+</script>
+</body>
+</html>
