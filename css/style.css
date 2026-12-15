@@ -1,0 +1,231 @@
+/* css/style.css: main design (external CSS) */
+
+:root {
+  --primary: #7C2D12;
+  --accent: #FDBA74;
+  --bg: #FFF7ED;
+  --text: #1F2937;
+  --white: #FFFFFF;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.6;
+}
+
+/* Navigation */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 5%;
+  background-color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.navbar nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navbar nav a:hover {
+  color: var(--primary);
+}
+
+/* Offer banner (external version of the internal demo style) */
+.offer-banner {
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 5%;
+  background: linear-gradient(135deg, #FDBA74, #FFF7ED);
+}
+
+.hero-text {
+  max-width: 520px;
+}
+
+.hero h2 {
+  font-size: 2.2rem;
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.result {
+  font-weight: 600;
+  color: var(--primary);
+  min-height: 1.5em;
+}
+
+/* Sections and cards */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 5%;
+}
+
+.section h2 {
+  text-align: center;
+  color: var(--primary);
+  font-size: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background-color: var(--white);
+  border: 1px solid #E5E7EB;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 0;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card i {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.card video,
+.card iframe,
+.card audio {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.card figcaption {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* Map */
+.map {
+  width: 100%;
+  height: 350px;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  margin: 6px 6px 6px 0;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #5C200D;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 25px 5%;
+}
+
+.footer p {
+  margin: 6px 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .hero h2 {
+    font-size: 1.7rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 40px 15px;
+  }
+
+  .hero h2 {
+    font-size: 1.5rem;
+  }
+}
